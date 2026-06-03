@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I loveeyouu soo muchh loveyy</title>
+  <style>
+    :root {
+      --cream: #f6efe3;
+      --cream-deep: #ead9bf;
+      --crimson: #8b0b28;
+      --rose: #c91c40;
+      --rose-light: #e84d6a;
+      --leaf: #2f6847;
+      --leaf-dark: #1f4934;
+      --kraft: #c49a6c;
+      --kraft-dark: #9d744d;
+      --ribbon: #8b2252;
+      --ink: #412736;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(255, 251, 245, 0.92) 0 28%, rgba(246, 239, 227, 0.5) 50%, rgba(234, 217, 191, 0.7) 100%),
+        linear-gradient(180deg, #fbf7ee 0%, var(--cream) 54%, #e6d0b5 100%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    main {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: minmax(0, auto) auto;
+      align-items: center;
+      justify-items: center;
+      padding: clamp(18px, 4vw, 40px);
+    }
+
+    .bouquet-stage {
+      width: min(92vw, 720px, 62vh);
+      aspect-ratio: 3 / 4;
+      position: relative;
+      display: grid;
+      place-items: center;
+      animation: bouquetFloat 4.5s ease-in-out infinite;
+    }
+
+    .bouquet-stage::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 6.5%;
+      width: 52%;
+      height: 10%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(69, 48, 38, 0.16);
+      filter: blur(24px);
+      animation: shadowPulse 4.5s ease-in-out infinite;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 34px 40px rgba(69, 36, 31, 0.16));
+      transform-origin: 50% 72%;
+      animation: bouquetSway 5.8s ease-in-out infinite;
+    }
+
+    .rose-cluster,
+    .ribbon-tie,
+    .leaf-spray {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .rose-cluster {
+      animation: bloomBreathe 3.6s ease-in-out infinite;
+    }
+
+    .ribbon-tie {
+      animation: ribbonDance 2.8s ease-in-out infinite;
+    }
+
+    .leaf-spray {
+      animation: leafWiggle 3.4s ease-in-out infinite;
+    }
+
+    .stem {
+      stroke: #376d4f;
+      stroke-width: 7;
+      stroke-linecap: round;
+    }
+
+    .stem-shadow {
+      stroke: rgba(24, 53, 39, 0.16);
+      stroke-width: 8;
+      stroke-linecap: round;
+    }
+
+    .leaf {
+      fill: url(#leafGradient);
+      stroke: rgba(31, 73, 52, 0.42);
+      stroke-width: 1.2;
+    }
+
+    .leaf-vein {
+      fill: none;
+      stroke: rgba(240, 249, 231, 0.34);
+      stroke-linecap: round;
+      stroke-width: 1.1;
+    }
+
+    .rose-outer {
+      fill: url(#outerPetal);
+      stroke: rgba(103, 5, 27, 0.16);
+      stroke-width: 1;
+    }
+
+    .rose-middle {
+      fill: url(#middlePetal);
+      stroke: rgba(103, 5, 27, 0.12);
+      stroke-width: 0.8;
+    }
+
+    .rose-inner {
+      fill: url(#innerPetal);
+      stroke: rgba(255, 213, 218, 0.18);
+      stroke-width: 0.8;
+    }
+
+    .heart {
+      fill: #5a051a;
+      opacity: 0.86;
+    }
+
+    .paper {
+      fill: url(#kraftPaper);
+      stroke: rgba(112, 76, 42, 0.28);
+      stroke-width: 1.3;
+    }
+
+    .paper-fold {
+      fill: rgba(255, 238, 203, 0.18);
+      stroke: rgba(112, 76, 42, 0.18);
+      stroke-width: 1;
+    }
+
+    .paper-fiber {
+      fill: none;
+      stroke: rgba(92, 60, 34, 0.2);
+      stroke-linecap: round;
+      stroke-width: 1;
+    }
+
+    .ribbon {
+      fill: url(#ribbonGradient);
+      stroke: rgba(74, 8, 37, 0.28);
+      stroke-width: 1;
+    }
+
+    .ribbon-dark {
+      fill: #64143a;
+    }
+
+    .caption {
+      width: min(92vw, 640px);
+      text-align: center;
+      font-size: clamp(1.55rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: -28px auto 0;
+      color: var(--crimson);
+      text-wrap: balance;
+      animation: lovePulse 2.5s ease-in-out infinite;
+    }
+
+    .caption strong {
+      display: block;
+      color: var(--crimson);
+      font-size: clamp(1.55rem, 4vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    @keyframes bouquetFloat {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    @keyframes bouquetSway {
+      0%,
+      100% {
+        transform: rotate(-1.5deg);
+      }
+
+      50% {
+        transform: rotate(1.5deg);
+      }
+    }
+
+    @keyframes bloomBreathe {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.025);
+      }
+    }
+
+    @keyframes ribbonDance {
+      0%,
+      100% {
+        transform: rotate(-1deg);
+      }
+
+      50% {
+        transform: rotate(2deg) translateY(-4px);
+      }
+    }
+
+    @keyframes leafWiggle {
+      0%,
+      100% {
+        transform: rotate(-0.8deg);
+      }
+
+      50% {
+        transform: rotate(1.2deg);
+      }
+    }
+
+    @keyframes shadowPulse {
+      0%,
+      100% {
+        opacity: 0.8;
+        transform: translateX(-50%) scale(1);
+      }
+
+      50% {
+        opacity: 0.55;
+        transform: translateX(-50%) scale(0.86);
+      }
+    }
+
+    @keyframes lovePulse {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.035);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    @media (max-width: 700px) {
+      main {
+        grid-template-rows: minmax(0, auto) auto;
+        padding: 12px 14px 28px;
+      }
+
+      .bouquet-stage {
+        width: min(98vw, 520px, 63vh);
+      }
+
+      .caption {
+        margin-top: -18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="I loveeyouu soo muchh loveyy">
+    <section class="bouquet-stage" aria-hidden="true">
+      <svg viewBox="0 0 760 980" role="img">
+        <defs>
+          <radialGradient id="outerPetal" cx="44%" cy="34%" r="72%">
+            <stop offset="0%" stop-color="#e84d6a" />
+            <stop offset="42%" stop-color="#c91c40" />
+            <stop offset="100%" stop-color="#8b0b28" />
+          </radialGradient>
+          <radialGradient id="middlePetal" cx="58%" cy="35%" r="72%">
+            <stop offset="0%" stop-color="#f07186" />
+            <stop offset="48%" stop-color="#c91c40" />
+            <stop offset="100%" stop-color="#76091f" />
+          </radialGradient>
+          <radialGradient id="innerPetal" cx="45%" cy="40%" r="64%">
+            <stop offset="0%" stop-color="#fa8a9b" />
+            <stop offset="54%" stop-color="#c3183c" />
+            <stop offset="100%" stop-color="#5e061a" />
+          </radialGradient>
+          <linearGradient id="leafGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+            <stop offset="0%" stop-color="#4b875d" />
+            <stop offset="48%" stop-color="#2f6847" />
+            <stop offset="100%" stop-color="#1f4934" />
+          </linearGradient>
+          <linearGradient id="kraftPaper" x1="18%" x2="78%" y1="3%" y2="100%">
+            <stop offset="0%" stop-color="#d7b384" />
+            <stop offset="45%" stop-color="#c49a6c" />
+            <stop offset="100%" stop-color="#9d744d" />
+          </linearGradient>
+          <linearGradient id="ribbonGradient" x1="12%" x2="100%" y1="18%" y2="88%">
+            <stop offset="0%" stop-color="#b43a72" />
+            <stop offset="50%" stop-color="#8b2252" />
+            <stop offset="100%" stop-color="#581333" />
+          </linearGradient>
+          <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="1.2" />
+          </filter>
+
+          <g id="pinnateLeaf">
+            <path class="leaf" d="M0 0 C20 -24 48 -22 66 -4 C45 8 24 14 0 0Z" />
+            <path class="leaf-vein" d="M9 -1 C24 -5 41 -5 58 -4" />
+          </g>
+
+          <g id="openRose">
+            <path class="rose-outer" d="M0 -68 C38 -77 80 -46 79 -4 C78 30 45 54 8 66 C-30 78 -70 58 -80 18 C-91 -24 -50 -61 0 -68Z" />
+            <path class="rose-outer" d="M-17 -59 C14 -76 51 -54 58 -24 C65 4 34 22 5 17 C-30 11 -49 -30 -17 -59Z" />
+            <path class="rose-outer" d="M35 -43 C68 -25 74 23 45 47 C19 69 -20 49 -18 17 C-15 -18 8 -56 35 -43Z" />
+            <path class="rose-outer" d="M-57 -20 C-42 -52 2 -49 17 -17 C30 10 9 42 -28 42 C-63 42 -79 11 -57 -20Z" />
+            <path class="rose-middle" d="M-34 -36 C-8 -57 39 -48 47 -12 C55 21 20 39 -8 32 C-43 22 -57 -11 -34 -36Z" />
+            <path class="rose-middle" d="M22 -35 C49 -22 50 25 19 43 C-7 58 -31 31 -23 1 C-16 -24 -1 -46 22 -35Z" />
+            <path class="rose-middle" d="M-45 1 C-26 -23 13 -15 18 13 C22 38 -11 52 -38 35 C-58 23 -60 13 -45 1Z" />
+            <path class="rose-inner" d="M-17 -18 C4 -34 30 -20 29 4 C28 23 3 31 -18 20 C-38 10 -36 -5 -17 -18Z" />
+            <path class="rose-inner" d="M11 -23 C28 -14 24 16 5 22 C-15 27 -25 4 -13 -15 C-7 -24 2 -28 11 -23Z" />
+            <ellipse class="heart" cx="0" cy="3" rx="12" ry="15" />
+            <path d="M-26 -2 C-13 -11 4 -11 19 -3" fill="none" stroke="rgba(255, 212, 218, 0.36)" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </defs>
+
+        <g opacity="0.22" filter="url(#softBlur)">
+          <ellipse cx="382" cy="348" rx="236" ry="172" fill="#ffffff" />
+        </g>
+
+        <g class="leaf-spray">
+          <path class="stem-shadow" d="M238 320 C285 456 330 596 374 838" />
+          <path class="stem-shadow" d="M310 260 C337 438 360 606 378 842" />
+          <path class="stem-shadow" d="M388 233 C382 419 381 604 380 846" />
+          <path class="stem-shadow" d="M462 260 C423 441 399 624 382 844" />
+          <path class="stem-shadow" d="M534 326 C465 489 420 648 386 844" />
+          <path class="stem-shadow" d="M285 412 C324 536 355 660 376 842" />
+          <path class="stem-shadow" d="M493 410 C442 547 411 670 384 842" />
+
+          <path class="stem" d="M238 320 C285 456 330 596 374 838" />
+          <path class="stem" d="M310 260 C337 438 360 606 378 842" />
+          <path class="stem" d="M388 233 C382 419 381 604 380 846" />
+          <path class="stem" d="M462 260 C423 441 399 624 382 844" />
+          <path class="stem" d="M534 326 C465 489 420 648 386 844" />
+          <path class="stem" d="M285 412 C324 536 355 660 376 842" />
+          <path class="stem" d="M493 410 C442 547 411 670 384 842" />
+        </g>
+
+        <g class="ribbon-tie">
+          <use href="#pinnateLeaf" x="275" y="512" transform="rotate(162 275 512)" />
+          <use href="#pinnateLeaf" x="313" y="565" transform="rotate(24 313 565) scale(0.88)" />
+          <use href="#pinnateLeaf" x="454" y="520" transform="rotate(18 454 520)" />
+          <use href="#pinnateLeaf" x="422" y="620" transform="rotate(154 422 620) scale(0.86)" />
+          <use href="#pinnateLeaf" x="342" y="450" transform="rotate(148 342 450) scale(0.78)" />
+          <use href="#pinnateLeaf" x="493" y="462" transform="rotate(18 493 462) scale(0.8)" />
+          <use href="#pinnateLeaf" x="240" y="433" transform="rotate(166 240 433) scale(0.76)" />
+          <use href="#pinnateLeaf" x="524" y="407" transform="rotate(18 524 407) scale(0.77)" />
+          <use href="#pinnateLeaf" x="351" y="686" transform="rotate(160 351 686) scale(0.66)" />
+          <use href="#pinnateLeaf" x="404" y="692" transform="rotate(20 404 692) scale(0.66)" />
+        </g>
+
+        <g class="rose-cluster">
+          <path class="paper" d="M218 548 L382 426 L552 548 L493 906 L382 948 L268 906Z" />
+          <path class="paper-fold" d="M218 548 L383 430 L340 910 L268 906Z" />
+          <path class="paper-fold" d="M552 548 L383 430 L420 910 L493 906Z" />
+          <path class="paper-fold" d="M298 600 L382 521 L468 600 L420 910 L340 910Z" />
+          <path class="paper-fiber" d="M269 628 C305 612 343 609 379 622" />
+          <path class="paper-fiber" d="M448 650 C486 640 506 650 527 667" />
+          <path class="paper-fiber" d="M290 728 C329 716 369 715 406 730" />
+          <path class="paper-fiber" d="M339 831 C374 820 416 821 457 837" />
+          <path class="paper-fiber" d="M246 591 C263 637 272 698 273 762" />
+          <path class="paper-fiber" d="M526 589 C508 645 499 708 498 774" />
+        </g>
+
+        <g>
+          <path class="ribbon" d="M291 682 C330 648 365 652 382 694 C341 716 315 715 291 682Z" />
+          <path class="ribbon" d="M468 682 C429 648 394 652 379 694 C420 716 445 715 468 682Z" />
+          <ellipse class="ribbon-dark" cx="380" cy="693" rx="25" ry="20" />
+          <path class="ribbon" d="M363 707 C343 756 331 804 321 856 C351 840 371 816 384 770 C376 746 369 724 363 707Z" />
+          <path class="ribbon" d="M397 707 C419 756 432 804 441 856 C410 840 390 816 377 770 C384 746 391 724 397 707Z" />
+          <path d="M354 674 C372 684 389 684 407 674" fill="none" stroke="rgba(255, 202, 225, 0.32)" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <g>
+          <use href="#openRose" x="382" y="232" transform="rotate(-5 382 232) scale(1.13)" />
+          <use href="#openRose" x="302" y="262" transform="rotate(-17 302 262) scale(1.02)" />
+          <use href="#openRose" x="466" y="265" transform="rotate(16 466 265) scale(1.02)" />
+          <use href="#openRose" x="238" y="336" transform="rotate(-28 238 336) scale(0.96)" />
+          <use href="#openRose" x="536" y="340" transform="rotate(24 536 340) scale(0.96)" />
+          <use href="#openRose" x="306" y="405" transform="rotate(-11 306 405) scale(0.92)" />
+          <use href="#openRose" x="476" y="404" transform="rotate(13 476 404) scale(0.92)" />
+        </g>
+      </svg>
+    </section>
+
+    <p class="caption">I loveeyouu soo muchh loveyy</p>
+  </main>
+</body>
+</html>
